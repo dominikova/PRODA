@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.D.F. | Semestrální projekt</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>P.D.F.</h1>
+            <p class="privacy-note">100% Soukromé: Soubory nikdy neopouští váš prohlížeč</p>
+            <nav class="tab-menu">
+                <button class="tab-btn active" onclick="openTab(event, 'pdf-to-jpg')">PDF do JPG</button>
+                <button class="tab-btn" onclick="openTab(event, 'merge-pdf')">Sloučit PDF</button>
+                <button class="tab-btn" onclick="openTab(event, 'compress-pdf')">Komprese</button>
+                <button class="tab-btn" onclick="openTab(event, 'edit-pdf')">Upravit</button>
+            </nav>
+        </header>
+
+        <div id="pdf-to-jpg" class="tab-content active">
+            <div class="tool-header">
+                <h2>Převod PDF do JPG</h2>
+                <div class="info-box">
+                    <strong>Nápověda:</strong> Možnost nahrát více PDF souborů najednou, zpracují se do jednoho ZIP souboru
+                </div>
+            </div>
+            <div class="upload-area">
+                <input type="file" id="pdf-to-img-input" accept="application/pdf" multiple>
+            </div>
+            <div id="img-preview" class="preview-grid"></div>
+            <button id="download-zip-btn" class="main-btn" style="display:none;">Stáhnout vše v ZIPu</button>
+        </div>
+
+        <div id="merge-pdf" class="tab-content">
+            <div class="tool-header">
+                <h2>Sloučit PDF</h2>
+                <div class="info-box">
+                    <strong>Nápověda:</strong> Nahrajte více PDF souborů, pořadí stránek lze myší libovolně přehazovat
+                </div>
+            </div>
+            <div class="upload-area">
+                <input type="file" id="merge-input" accept="application/pdf" multiple>
+            </div>
+            <div id="merge-preview" class="preview-grid sortable-container"></div>
+            <button id="merge-btn" class="main-btn" style="display:none;">Vytvořit sloučené PDF</button>
+        </div>
+
+        <div id="compress-pdf" class="tab-content">
+            <div class="tool-header">
+                <h2>Komprese</h2>
+                <div class="info-box">
+                    <strong>Nápověda:</strong> Optimalizace velikosti PDF souboru. Snižte Měřítko pro zmenšení rozměrů, nebo Kvalitu pro silnější kompresi obrazu
+                </div>
+            </div>
+            <div class="upload-area">
+                <input type="file" id="compress-input" accept="application/pdf">
+                <div class="advanced-settings">
+                    <div class="setting-item">
+                        <label>Měřítko (Scale): <span id="scale-val">1.5</span>x 
+                            <span class="help-icon" data-tip="1.0 je originální velikost. Nižší hodnota (např. 0.8) soubor zmenší, ale text bude méně ostrý">?</span>
+                        </label>
+                        <input type="range" id="comp-scale" min="0.5" max="3.0" step="0.1" value="1.5">
+                    </div>
+                    <div class="setting-item">
+                        <label>Kvalita obrazu: <span id="quality-val">70</span>% 
+                            <span class="help-icon" data-tip="Určuje kompresi JPEG. 70 % je ideální střed. Pod 40 % už bude obraz viditelně kostičkovaný">?</span>
+                        </label>
+                        <input type="range" id="comp-quality" min="1" max="100" value="70">
+                    </div>
+                </div>
+            </div>
+            <button id="compress-go-btn" class="main-btn" style="display:none;">Zkomprimovat PDF</button>
+        </div>
+
+        <div id="edit-pdf" class="tab-content">
+            <div class="tool-header">
+                <h2>Úprava PDF</h2>
+                <div class="info-box">
+                    <strong>Nápověda:</strong> Nahráním PDF se načtou všechny stránky jako náhledy. Stránky lze odstranit, přetahováním měnit pořadí
+                </div>
+            </div>
+            <div class="upload-area">
+                <input type="file" id="edit-input" accept="application/pdf">
+            </div>
+            <div id="edit-preview" class="preview-grid sortable-container"></div>
+            <button id="edit-save-btn" class="main-btn" style="display:none;">Uložit změny a stáhnout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

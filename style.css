@@ -1,0 +1,98 @@
+/* Import externího písma z Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Základní nastavení dokumentu a pozadí stránky */
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; background: #393E46; color: #EEEEEE; margin: 0; padding: 20px; }
+
+/* Hlavní kontejner aplikace s tmavým pozadím a stínem */
+.app-container { 
+    max-width: 1100px; margin: 40px auto; background: #222831; padding: 40px; 
+    border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); 
+}
+
+/* Stylizace hlavních nadpisů */
+h1, h2 { color: #FFD369; margin-top: 0; }
+h1 { text-align: center; font-size: 2.5rem; margin-bottom: 5px; }
+
+/* Vedlejší text o soukromí pod hlavním nadpisem */
+.privacy-note { text-align: center; opacity: 0.6; font-size: 0.85rem; margin-bottom: 30px; }
+
+/* Kontejner pro navigační menu nástrojů */
+.tab-menu { display: flex; justify-content: center; gap: 1rem; margin-bottom: 40px; flex-wrap: wrap; }
+
+/* Styl tlačítek v menu (záložky) */
+.tab-btn { 
+    min-width: 140px; height: 50px; border-radius: 999px; background: transparent; 
+    color: #EEEEEE; border: 2px solid #FFD369; font-weight: 700; cursor: pointer; transition: 0.3s;
+}
+
+/* Efekt při najetí myší na tlačítko v menu */
+.tab-btn:hover { background: rgba(255, 211, 105, 0.1); }
+
+/* Vzhled právě aktivní záložky */
+.tab-btn.active { background: #FFD369; color: #222831; box-shadow: 0 5px 15px rgba(255, 211, 105, 0.4); }
+
+/* Box s nápovědou pro uživatele */
+.info-box { background: rgba(255, 211, 105, 0.05); padding: 15px 20px; border-radius: 12px; border-left: 4px solid #FFD369; margin: 15px 0 25px 0; font-size: 0.95rem; line-height: 1.5; text-align: left; }
+
+/* Prostor pro nahrávání souborů s přerušovaným okrajem */
+.upload-area { 
+    background: #393E46; padding: 30px; border-radius: 20px; border: 2px dashed #FFD369; 
+    text-align: center; display: flex; flex-direction: column; align-items: center; gap: 15px;
+}
+
+/* Hlavní akční tlačítka pro spuštění procesů */
+.main-btn { 
+    display: block; margin: 40px auto; background: #FFD369; color: #222831; 
+    border: none; padding: 15px 45px; border-radius: 999px; font-weight: 700; 
+    cursor: pointer; transition: 0.3s; font-size: 1.1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Animace a změna barvy tlačítka při najetí myší */
+.main-btn:hover { transform: translateY(-3px) scale(1.02); background: #ffe08a; }
+
+/* Responzivní mřížka pro zobrazení náhledů stránek PDF */
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem; margin-top: 30px; }
+
+/* Karta jednotlivé stránky s efektem pro uchopení (drag and drop) */
+.pdf-card { 
+    background: #222831; border-radius: 15px; padding: 1.2rem; border: 1px solid transparent; 
+    transition: 0.3s; text-align: center; cursor: grab;
+}
+
+/* Zvýraznění karty při najetí myší */
+.pdf-card:hover { border: 1px solid #FFD369; transform: translateY(-5px); }
+
+/* Styl náhledu stránky (canvasu) uvnitř karty */
+.pdf-card canvas { width: 100%; border-radius: 8px; box-shadow: 0 5px 10px rgba(0,0,0,0.3); transition: transform 0.3s; }
+
+/* Popisek s číslem nebo názvem stránky */
+.page-label { margin-top: 12px; font-size: 0.85rem; font-weight: 600; color: #FFD369; }
+
+/* Ikona otazníku pro interaktivní nápovědu */
+.help-icon { display: inline-block; width: 20px; height: 20px; background: #FFD369; color: #222831; border-radius: 50%; font-size: 12px; line-height: 20px; text-align: center; cursor: help; margin-left: 8px; font-weight: 700; position: relative; }
+
+/* Styl bubliny s textem nápovědy (tooltip) */
+.help-icon::after { content: attr(data-tip); position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%); background: #FFD369; color: #222831; padding: 10px; border-radius: 8px; width: 200px; font-size: 0.8rem; font-weight: 400; visibility: hidden; opacity: 0; transition: 0.3s; z-index: 10; pointer-events: none; }
+
+/* Zobrazení nápovědy při najetí myší na ikonu */
+.help-icon:hover::after { visibility: visible; opacity: 1; }
+
+/* Rozvržení ovládacích prvků pro pokročilé nastavení komprese */
+.advanced-settings { display: flex; gap: 30px; margin-top: 20px; flex-wrap: wrap; justify-content: center; width: 100%; }
+
+/* Jednotlivý řádek s popiskem a posuvníkem */
+.setting-item { text-align: left; flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 10px; }
+
+/* Barva a styl posuvníku (slideru) */
+input[type="range"] { accent-color: #FFD369; cursor: pointer; }
+
+/* Skrytí obsahu nástrojů, které nejsou právě vybrané */
+.tab-content { display: none; }
+
+/* Zobrazení aktivního nástroje s efektem postupného objevení */
+.tab-content.active { display: block; animation: fadeIn 0.4s ease-out; }
+
+/* Definice animace prolnutí a pohybu nahoru */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
